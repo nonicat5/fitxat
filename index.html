@@ -38,7 +38,7 @@ body {
         #04140e;
     display: flex;
     justify-content: center;
-    padding: clamp(14px, 3vw, 30px);
+    padding: 10px;
 }
 
 main {
@@ -46,7 +46,7 @@ main {
     position: relative;
     width: min(100%, 480px);
     margin: auto 0;
-    padding: 24px 20px 22px;
+    padding: 16px 14px;
     overflow: hidden;
     border: 1px solid #6c9b23;
     border-radius: 26px;
@@ -90,7 +90,7 @@ main::before {
 
 header {
     text-align: center;
-    padding-bottom: 12px;
+    padding-bottom: 5px;
 }
 
 .logo {
@@ -127,8 +127,8 @@ header {
     justify-content: center;
     align-items: center;
     gap: 10px;
-    margin: 17px 0 7px;
-    font-size: clamp(24px, 6.4vw, 32px);
+    margin: 10px 0 6px;
+    font-size: clamp(22px, 6.4vw, 32px);
     font-style: italic;
     font-weight: 1000;
     letter-spacing: -1px;
@@ -141,17 +141,17 @@ header {
 }
 
 .title svg {
-    width: 30px;
-    height: 30px;
+    width: 26px;
+    height: 26px;
     flex: none;
     color: var(--lime);
 }
 
 .intro {
     text-align: center;
-    font-size: 15px;
+    font-size: 13px;
     line-height: 1.35;
-    margin: 0 auto 15px;
+    margin: 0 auto 10px;
     max-width: 340px;
     color: #e0e9dd;
 }
@@ -162,7 +162,7 @@ header {
     position: relative;
     width: 100%;
     aspect-ratio: 5 / 4;
-    max-height: 350px;
+    max-height: min(350px, 40svh);
     border: 2px solid var(--lime);
     border-radius: 24px;
     overflow: hidden;
@@ -209,12 +209,13 @@ header {
     display: none;
 }
 
-/* PREGUNTES */
+/* PREGUNTES: DUES COLUMNES I DUES FILES */
 
 .questions {
     display: grid;
-    gap: 9px;
-    margin: 16px 0 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 12px 0 0;
     padding: 0;
     list-style: none;
 }
@@ -222,11 +223,12 @@ header {
 .questions li {
     display: flex;
     align-items: center;
-    gap: 13px;
-    min-height: 51px;
+    gap: 7px;
+    min-width: 0;
+    min-height: 44px;
     border: 1px solid #a8d52c;
     border-radius: 14px;
-    padding: 8px 15px;
+    padding: 7px 9px;
     background: linear-gradient(
         132deg,
         #153a22 0%,
@@ -238,24 +240,25 @@ header {
 }
 
 .questions svg {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
     flex: none;
     color: #f0f5eb;
 }
 
 .label {
     border-left: 1px solid #8eaf33;
-    padding-left: 13px;
+    padding-left: 7px;
     font-weight: 900;
     font-style: italic;
-    font-size: 17px;
-    letter-spacing: .6px;
+    font-size: clamp(11px, 3.4vw, 15px);
+    letter-spacing: 0;
+    white-space: nowrap;
 }
 
 .question {
     margin-left: auto;
-    font-size: 26px;
+    font-size: 22px;
     font-weight: 900;
     font-style: italic;
     color: #f7fff0;
@@ -263,11 +266,11 @@ header {
 
 footer {
     text-align: center;
-    font-size: 13px;
+    font-size: 12px;
     font-style: italic;
     color: #d9e8d5;
     line-height: 1.4;
-    margin: 20px 0 2px;
+    margin: 12px 0 2px;
 }
 
 main::after {
@@ -286,25 +289,81 @@ main::after {
     box-shadow: 0 0 12px var(--lime);
 }
 
+/* ADAPTACIÓ A MÒBILS PETITS */
+
 @media (max-width: 360px) {
     body {
-        padding: 9px;
+        padding: 6px;
     }
 
     main {
-        padding: 15px 13px;
+        padding: 12px 10px;
     }
 
     .questions li {
-        min-height: 45px;
+        min-height: 40px;
+        padding: 6px;
+        gap: 5px;
+    }
+
+    .questions svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .label {
+        font-size: 11px;
+        padding-left: 5px;
+    }
+
+    .question {
+        font-size: 19px;
     }
 
     .intro {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .title {
-        margin-top: 10px;
+        margin-top: 8px;
+    }
+
+    footer {
+        font-size: 11px;
+    }
+}
+
+/* ADAPTACIÓ A PANTALLES VERTICALS CURTES */
+
+@media (max-height: 700px) and (orientation: portrait) {
+    body {
+        padding: 6px;
+    }
+
+    main {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .logo {
+        max-width: 290px;
+    }
+
+    .portrait {
+        max-height: 34svh;
+    }
+
+    .questions {
+        margin-top: 8px;
+        gap: 6px;
+    }
+
+    .questions li {
+        min-height: 38px;
+    }
+
+    footer {
+        margin-top: 8px;
     }
 }
 
@@ -371,7 +430,7 @@ main::after {
 
 </svg>
 
-<!-- LOGOTIP -->
+<!-- LOGOTIP ORIGINAL -->
 
 <header>
 
